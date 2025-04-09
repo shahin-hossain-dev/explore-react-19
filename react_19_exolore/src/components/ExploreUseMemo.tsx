@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 const slowFunction = (num: number) => {
   console.log("calling slow function");
@@ -15,12 +15,18 @@ const ExploreUseMemo = () => {
     return slowFunction(number);
   }, [number]);
 
-  const theme = {
-    backgroundColor: dark ? "black" : "white",
-    color: dark ? "white" : "black",
-    padding: "1rem",
-    fontSize: "2rem",
-  };
+  const theme = useMemo(() => {
+    return {
+      backgroundColor: dark ? "black" : "white",
+      color: dark ? "white" : "black",
+      padding: "1rem",
+      fontSize: "2rem",
+    };
+  }, [dark]);
+
+  useEffect(() => {
+    console.log("theme create"); //test theme reference
+  }, [theme]);
 
   return (
     <div>
@@ -67,7 +73,7 @@ export default ExploreUseMemo;
  *
  * এখানে theme হলো object যা একটি reference type data
  * component re-render এর সাথে এটি প্রতিবার re-create হবে বা নতুন reference create হবে। যদিও আগের value এবং বতর্মান value same থাকে
- * এতে করে performance hamper হয়। এখানে useMemo reference কে cache করে বা memorized করে।
+ * এতে করে performance hamper হয়। এখানে useMemo reference কে value আকরে cache করে বা memorized করে।
  * যদি reference value change হয় তাহলে re-create হবে অন‍্যথায় same value return করবে। ফলে component optimized হবে।
  *
  *  */
