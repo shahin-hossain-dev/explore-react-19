@@ -1,13 +1,14 @@
 import "./App.css";
 import ExploreUseMemo from "./components/ExploreUseMemo";
 import ExploreUseCallback from "./components/ExploreUseCallback";
+import ExploreUseHook from "./components/ExploreUseHook/ExploreUseHook";
 
 function App() {
   return (
     <>
-      <h2>React App</h2>
-      <ExploreUseMemo />
+      {/* <ExploreUseMemo /> */}
       {/* <ExploreUseCallback /> */}
+      <ExploreUseHook />
     </>
   );
 }
